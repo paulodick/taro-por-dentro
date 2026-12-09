@@ -205,13 +205,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .sample__body p{font-size:.9rem;color:var(--muted)}
 .sample__mark{font-family:var(--serif);font-size:1.5rem;color:rgba(201,162,74,.55);line-height:1}
 
-/* ---- comentários dos compradores ---- */
-.quote{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 24px 22px;display:flex;flex-direction:column;gap:14px;margin:0}
-.quote__mark{font-family:var(--serif);font-size:2.8rem;line-height:1;height:22px;color:#C59A3C}
-.quote blockquote{margin:0;font-family:var(--serif);font-size:1.04rem;line-height:1.55;flex:1}
-.quote figcaption{display:flex;align-items:center;gap:10px;font-weight:600;font-size:.92rem;border-top:1px solid var(--line);padding-top:14px}
-.quote__ini{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#1B1A4A;color:#E6C46C;font-family:var(--serif);font-size:1rem;flex:none}
-.quote figcaption small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+/* ---- depoimentos (mesmo formato do modelo: carrossel de cards) ---- */
+.quote{width:300px;flex:none;background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow);min-height:100%}
+.quote__top{display:flex;align-items:center;justify-content:space-between}
+.quote__mark{font-family:var(--serif);font-size:1.5rem;color:rgba(201,162,74,.6);line-height:1}
+.quote p{font-size:.88rem;font-style:italic;line-height:1.55}
+.quote__who{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.avatar{width:40px;height:40px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;flex:none;
+  font-family:var(--sans);font-size:.84rem;font-weight:700;letter-spacing:.03em;line-height:1;text-transform:uppercase}
+.quote__meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.quote__meta b{font-size:.86rem;line-height:1.25}
+.quote__meta span{font-size:.62rem;letter-spacing:.11em;text-transform:uppercase;font-weight:700;line-height:1.35}
 
 /* ---- oferta ---- */
 .plans{display:grid;gap:22px;grid-template-columns:1fr;align-items:start;max-width:480px;margin:0 auto}
@@ -358,8 +363,9 @@ h1,h2,h3{color:#F3E6C4}
 .eyebrow{background:var(--amethyst-soft);color:#D9CBFF;border-color:rgba(169,139,234,.35)}
 .eyebrow--warm{background:rgba(201,162,74,.14);color:var(--gold-light);border-color:rgba(201,162,74,.4)}
 .quote__mark{color:var(--gold-light)}
-.quote__ini{background:linear-gradient(180deg,#2E2270,#1A1145);border:1px solid rgba(201,162,74,.5)}
-.quote figcaption{color:#F3E6C4}
+.avatar{background:linear-gradient(180deg,#2E2270,#1A1145);border:1px solid rgba(201,162,74,.5);color:var(--gold-light)}
+.quote__meta b{color:#F3E6C4}
+.quote__meta span{color:#CDB8FF}
 .card,.bcard,.step,.sample,.quote,.plan,.band,.pill,details,.slide-card{background:linear-gradient(180deg,var(--surface-2),var(--surface));border-color:var(--line);color:var(--ink)}
 .slide-cap,summary,.chk-item,.price b{color:#F3E6C4}
 .slide-cap{border-top-color:var(--line)}
@@ -393,7 +399,7 @@ h1,h2,h3{color:#F3E6C4}
 <body>
 <main>
 <!-- 1. FAIXA SUPERIOR -->
-<div class="topbar"><a class="topbar__in" href="#oferta"><svg class="topbar__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5l1.5 4.2 4.2 1.5-4.2 1.5L9 13.9 7.5 9.7 3.3 8.2l4.2-1.5L9 2.5z"/><path d="M17.5 12.5l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/></svg><span>Conheça as 78 cartas e comece a praticar — preço de lançamento: <span class="topbar__price">R$ 29,90</span></span></a></div>
+<div class="topbar"><a class="topbar__in" href="#oferta"><svg class="topbar__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5l1.5 4.2 4.2 1.5-4.2 1.5L9 13.9 7.5 9.7 3.3 8.2l4.2-1.5L9 2.5z"/><path d="M17.5 12.5l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/></svg><span>Oferta de lançamento — acesso ao Tarô por Dentro por apenas <span class="topbar__price">R$ 29,90</span></span></a></div>
 
 <!-- 2. HERO -->
 <section class="section hero" style="padding-top:clamp(30px,4vw,44px)"><div class="container stack g24" style="align-items:center;text-align:center">
@@ -466,7 +472,7 @@ h1,h2,h3{color:#F3E6C4}
 </div></div></section>
 
 <!-- 7. CHAMADA INTERMEDIÁRIA -->
-<section class="section bg-cream" style="padding-block:clamp(36px,5vw,54px)"><div class="container"><div class="band"><div class="stack g14"><span class="eyebrow" style="align-self:flex-start">Comece pelo visual</span><h2 style="font-size:clamp(1.4rem,3vw,1.85rem)">As cartas têm muito mais para mostrar do que uma lista de significados</h2><p style="color:var(--muted);font-size:.95rem">Com as fichas à mão, você pode observar os elementos da imagem, formar sua própria leitura e consultar o material sempre que surgir uma dúvida.</p><a class="btn btn-primary" style="align-self:flex-start" href="#oferta"><svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.3 5.4 5.8.5-4.4 3.8 1.3 5.7L12 15.4l-5 3 1.3-5.7-4.4-3.8 5.8-.5z"/></svg>Quero acessar o Tarô por Dentro</a></div><div style="max-width:260px;margin:0 auto;width:100%"><img class="prodimg" src="assets/thumb/hero.jpg" alt="Tarô por Dentro: atlas e fichas visuais das cartas" width="1100" height="733" loading="lazy"></div></div></div></section>
+<section class="section bg-cream" style="padding-block:clamp(36px,5vw,54px)"><div class="container"><div class="band"><div class="stack g14"><span class="eyebrow" style="align-self:flex-start">Condição especial</span><h2 style="font-size:clamp(1.4rem,3vw,1.85rem)">Oferta disponível por tempo limitado</h2><p style="color:var(--muted);font-size:.95rem">Receba o Tarô por Dentro completo, com as 78 fichas do material principal e todos os recursos complementares apresentados nesta página.</p><a class="btn btn-primary" style="align-self:flex-start" href="#oferta"><svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.2 11.2a1.6 1.6 0 001.6 1.3h8.3a1.6 1.6 0 001.6-1.2L20.5 7H6"/></svg>Quero acessar o Tarô por Dentro</a></div><div style="max-width:260px;margin:0 auto;width:100%"><img class="prodimg" src="assets/thumb/hero.jpg" alt="Tarô por Dentro: atlas e fichas visuais das cartas" width="1100" height="733" loading="lazy"></div></div></div></section>
 
 <!-- 8. TUDO ORGANIZADO -->
 <section class="section"><div class="container"><div class="split"><div class="stack g16"><span class="eyebrow" style="align-self:flex-start">Tudo organizado</span><h2>Estude pelo celular, tablet ou computador e volte às cartas quando precisar</h2><p style="color:var(--muted)">Comece pela estrutura do baralho, avance pelos Arcanos Maiores, conheça os quatro naipes e pratique tiragens simples com os recursos complementares.</p>
@@ -534,25 +540,15 @@ h1,h2,h3{color:#F3E6C4}
   <div class="step"><span class="step__n">5</span><h3>Volte sempre que precisar</h3><p>Revise cartas, símbolos e tiragens no seu próprio ritmo.</p></div>
 </div></div></section>
 
-<!-- 13. VEJA NA PRÁTICA (no modelo: depoimentos) -->
-<section class="section bg-cream" id="na-pratica"><div class="container stack g28"><div class="head"><span class="eyebrow">Veja na prática</span><h2>Uma carta, várias camadas para observar</h2><p>Cada ficha convida você a olhar a imagem com atenção e organizar o que percebe antes de fechar uma interpretação.</p></div>
-<div class="grid grid-3">
-  <article class="sample"><button type="button" class="sample__img" style="background-image:url(assets/thumb/01_o_louco.jpg)" data-full="assets/01_o_louco.jpg" data-name="O Louco" aria-label="Ampliar a ficha O Louco"></button><div class="sample__body"><span class="sample__mark" aria-hidden="true">✦</span><h3>O Louco</h3><p>Início, movimento e abertura ao desconhecido.</p></div></article>
-  <article class="sample"><button type="button" class="sample__img" style="background-image:url(assets/thumb/03_a_sacerdotisa.jpg)" data-full="assets/03_a_sacerdotisa.jpg" data-name="A Sacerdotisa" aria-label="Ampliar a ficha A Sacerdotisa"></button><div class="sample__body"><span class="sample__mark" aria-hidden="true">✦</span><h3>A Sacerdotisa</h3><p>Silêncio, observação e conhecimento interior.</p></div></article>
-  <article class="sample"><button type="button" class="sample__img" style="background-image:url(assets/thumb/23_as_de_paus.jpg)" data-full="assets/23_as_de_paus.jpg" data-name="Ás de Paus" aria-label="Ampliar a ficha Ás de Paus"></button><div class="sample__body"><span class="sample__mark" aria-hidden="true">✦</span><h3>Ás de Paus</h3><p>Impulso inicial, criação e vontade de agir.</p></div></article>
-</div>
-<p class="micro center" style="max-width:62ch;margin:0 auto">A interpretação depende da pergunta, da posição da carta e das demais cartas da tiragem.</p></div></section>
-
-<!-- 13b. COMENTÁRIOS DOS COMPRADORES -->
-<section class="section" id="comentarios"><div class="container stack g28"><div class="head"><span class="eyebrow">Quem já comprou</span><h2>O que dizem os compradores</h2><p>Comentários de quem já usa o atlas para estudar as cartas.</p></div>
-<div class="grid grid-3">
-  <figure class="quote"><span class="quote__mark" aria-hidden="true">&ldquo;</span><blockquote>Eu sempre me perdia quando tentava memorizar o significado das cartas. Gostei de poder olhar a imagem, entender os símbolos e consultar a ficha enquanto pratico.</blockquote><figcaption><span class="quote__ini" aria-hidden="true">A</span><span>Amanda C.<small>Compradora do Tarô por Dentro</small></span></figcaption></figure>
-  <figure class="quote"><span class="quote__mark" aria-hidden="true">&ldquo;</span><blockquote>O material é fácil de acompanhar. Comecei pelas tiragens simples e uso as fichas para comparar as cartas, em vez de tentar decorar tudo de uma vez.</blockquote><figcaption><span class="quote__ini" aria-hidden="true">B</span><span>Barbara M.<small>Compradora do Tarô por Dentro</small></span></figcaption></figure>
-  <figure class="quote"><span class="quote__mark" aria-hidden="true">&ldquo;</span><blockquote>Achei bonito e organizado. O que mais me ajudou foi ter as 78 cartas separadas para consulta: abro a ficha da carta que saiu e consigo construir minha interpretação com mais calma.</blockquote><figcaption><span class="quote__ini" aria-hidden="true">J</span><span>Julia L.<small>Compradora do Tarô por Dentro</small></span></figcaption></figure>
-</div></div></section>
+<!-- 13. DEPOIMENTOS (comentários reais enviados pelo dono do produto) -->
+<section class="section bg-cream" id="depoimentos"><div class="container"><div class="head"><span class="eyebrow">Depoimentos</span><h2>O que dizem os compradores</h2><p>Conheça a experiência de quem escolheu uma forma mais visual de estudar as cartas.</p></div></div><div style="margin-top:26px"><div class="marquee marquee--slow"><div class="marquee__track">
+<article class="quote"><div class="quote__top"><span class="quote__mark">&rdquo;</span></div><p>&ldquo;Eu sempre me perdia quando tentava memorizar o significado das cartas. Gostei de poder olhar a imagem, entender os símbolos e consultar a ficha enquanto pratico.&rdquo;</p><div class="quote__who"><span class="avatar">A</span><span class="quote__meta"><b>Amanda C.</b><span>Compradora</span></span></div></article>
+<article class="quote"><div class="quote__top"><span class="quote__mark">&rdquo;</span></div><p>&ldquo;O material é fácil de acompanhar. Comecei pelas tiragens simples e uso as fichas para comparar as cartas, em vez de tentar decorar tudo de uma vez.&rdquo;</p><div class="quote__who"><span class="avatar">B</span><span class="quote__meta"><b>Barbara M.</b><span>Compradora</span></span></div></article>
+<article class="quote"><div class="quote__top"><span class="quote__mark">&rdquo;</span></div><p>&ldquo;Achei bonito e organizado. O que mais me ajudou foi ter as 78 cartas separadas para consulta: abro a ficha da carta que saiu e consigo construir minha interpretação com mais calma.&rdquo;</p><div class="quote__who"><span class="avatar">J</span><span class="quote__meta"><b>Julia L.</b><span>Compradora</span></span></div></article>
+</div></div></div></section>
 
 <!-- 14. OFERTA -->
-<section class="section bg-cream" id="oferta"><div class="container stack g36"><div class="head"><span class="eyebrow">Seu acesso</span><h2>Tenha as 78 cartas organizadas em um único atlas visual</h2><p>Receba as fichas das cartas e os seis bônus de iniciação no mesmo acesso digital.</p></div>
+<section class="section" id="oferta"><div class="container stack g36"><div class="head"><span class="eyebrow">Seu acesso</span><h2>Tenha as 78 cartas organizadas em um único atlas visual</h2><p>Receba as fichas das cartas e os seis bônus de iniciação no mesmo acesso digital.</p></div>
 <div class="plans"><article class="plan plan--hot" id="plano"><span class="plan__ribbon">✦ Acesso completo</span>
   <div style="max-width:280px;margin:6px auto 0;width:100%"><img class="prodimg" src="assets/thumb/hero.jpg" alt="Tarô por Dentro: atlas e fichas visuais das cartas" width="1100" height="733" loading="lazy"></div>
   <span class="plan__label">Preço de lançamento</span>
@@ -574,11 +570,11 @@ h1,h2,h3{color:#F3E6C4}
 </article></div></div></section>
 
 <!-- 15. GARANTIA -->
-<section class="section" style="padding-block:clamp(32px,4vw,46px)"><div class="container stack g20"><div class="notice"><div class="notice__selo" role="img" aria-label="Selo de garantia de 7 dias"></div><div class="stack g10"><span class="tag-warn">Garantia de 7 dias</span><h3>Sua compra está protegida</h3><p>Você tem sete dias, a partir da confirmação da compra, para conhecer o material. Se ele não corresponder ao que foi apresentado nesta página, poderá solicitar o reembolso dentro do prazo e pelas regras informadas no checkout.</p></div></div>
+<section class="section bg-cream" style="padding-block:clamp(32px,4vw,46px)"><div class="container stack g20"><div class="notice"><div class="notice__selo" role="img" aria-label="Selo de garantia de 7 dias"></div><div class="stack g10"><span class="tag-warn">Garantia de 7 dias</span><h3>Sua compra está protegida</h3><p>Você tem sete dias, a partir da confirmação da compra, para conhecer o material. Se ele não corresponder ao que foi apresentado nesta página, poderá solicitar o reembolso dentro do prazo e pelas regras informadas no checkout.</p></div></div>
 <p class="micro center" style="max-width:70ch;margin:0 auto">O Tarô por Dentro é um material educativo de estudo simbólico. As interpretações são abertas e não substituem orientação profissional em decisões de saúde, questões jurídicas ou financeiras.</p></div></section>
 
 <!-- 16. FAQ -->
-<section class="section bg-cream"><div class="container stack g28"><div class="head"><span class="eyebrow">FAQ</span><h2>Perguntas frequentes</h2><p>Tire suas dúvidas antes de acessar o material.</p></div><div class="faq">
+<section class="section"><div class="container stack g28"><div class="head"><span class="eyebrow">FAQ</span><h2>Perguntas frequentes</h2><p>Tire suas dúvidas antes de acessar o material.</p></div><div class="faq">
   <details open><summary>O Tarô por Dentro é físico ou digital?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>É um produto digital. Você recebe as instruções de acesso após a confirmação da compra.</p></details>
   <details><summary>Preciso saber jogar tarô?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>Não. O material foi organizado para quem está começando, com fichas das cartas e recursos para praticar as primeiras tiragens.</p></details>
   <details><summary>Quantas cartas estão incluídas?<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></summary><p>São 78 fichas: 22 dos Arcanos Maiores e 56 dos Arcanos Menores, divididos entre Paus, Copas, Espadas e Ouros.</p></details>
