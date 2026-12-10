@@ -394,12 +394,17 @@ h1,h2,h3{color:#F3E6C4}
 .launch{margin-top:-6px;font-size:.84rem;line-height:1.5;color:var(--muted);background:rgba(201,162,74,.10);border:1px dashed rgba(201,162,74,.45);border-radius:10px;padding:9px 12px}
 .launch strong{color:var(--gold-light)}
 /* ===== fim do tema místico ===== */
+.plans--2{max-width:960px}
+@media (min-width:900px){.plans--2{grid-template-columns:1fr 1fr}}
+.plan__warn{font-size:.75rem;color:#F0B27A;background:rgba(238,108,30,.10);border-radius:10px;padding:9px 12px;margin:0}
+.chk--off{background:rgba(255,255,255,.14)!important;color:rgba(255,255,255,.45)!important}
+li.off{color:#8E86B0;text-decoration:line-through}
 </style>
 </head>
 <body>
 <main>
 <!-- 1. FAIXA SUPERIOR -->
-<div class="topbar"><a class="topbar__in" href="#oferta"><svg class="topbar__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5l1.5 4.2 4.2 1.5-4.2 1.5L9 13.9 7.5 9.7 3.3 8.2l4.2-1.5L9 2.5z"/><path d="M17.5 12.5l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/></svg><span>Oferta de lançamento — acesso ao Tarô por Dentro por apenas <span class="topbar__price">R$ 29,90</span></span></a></div>
+<div class="topbar"><a class="topbar__in" href="#oferta"><svg class="topbar__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5l1.5 4.2 4.2 1.5-4.2 1.5L9 13.9 7.5 9.7 3.3 8.2l4.2-1.5L9 2.5z"/><path d="M17.5 12.5l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/></svg><span>Oferta de lançamento — Tarô por Dentro a partir de <span class="topbar__price">R$ 19,90</span></span></a></div>
 
 <!-- 2. HERO -->
 <section class="section hero" style="padding-top:clamp(30px,4vw,44px)"><div class="container stack g24" style="align-items:center;text-align:center">
@@ -548,8 +553,28 @@ h1,h2,h3{color:#F3E6C4}
 </div></div></div></section>
 
 <!-- 14. OFERTA -->
-<section class="section" id="oferta"><div class="container stack g36"><div class="head"><span class="eyebrow">Seu acesso</span><h2>Tenha as 78 cartas organizadas em um único atlas visual</h2><p>Receba as fichas das cartas e os seis bônus de iniciação no mesmo acesso digital.</p></div>
-<div class="plans"><article class="plan plan--hot" id="plano"><span class="plan__ribbon">✦ Acesso completo</span>
+<section class="section" id="oferta"><div class="container stack g36"><div class="head"><span class="eyebrow">Seu acesso</span><h2>Escolha como quer estudar as 78 cartas</h2><p>O acesso essencial traz as fichas das cartas. O completo inclui também os seis bônus de iniciação.</p></div>
+<div class="plans plans--2"><article class="plan" id="plano-essencial">
+  <span class="plan__label">Acesso essencial</span>
+  <h3>Tarô por Dentro — essencial</h3>
+  <p class="plan__sub">As 78 fichas visuais das cartas</p>
+  <div class="price"><b>R$ 19,90</b><span>pagamento único</span></div>
+  <p class="plan__warn">Versão essencial: sem os seis bônus de iniciação. Veja ao lado o que vem no acesso completo.</p>
+  <ul>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>22 fichas</strong> dos Arcanos Maiores</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>56 fichas</strong> dos Arcanos Menores</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Material em português</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Acesso após confirmação do pagamento</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Consulta pelo celular, tablet ou computador</span></li>
+    <li class="off"><span class="chk chk--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Bônus 1: Mapa para começar</span></li>
+    <li class="off"><span class="chk chk--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Bônus 2: Como fazer perguntas</span></li>
+    <li class="off"><span class="chk chk--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Bônus 3: Tiragem de uma carta</span></li>
+    <li class="off"><span class="chk chk--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Bônus 4: Tiragem de três cartas</span></li>
+    <li class="off"><span class="chk chk--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Bônus 5: Combinações de cartas</span></li>
+    <li class="off"><span class="chk chk--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Bônus 6: Prática guiada</span></li>
+  </ul>
+  <a class="btn btn-outline btn-block" href="https://pay.wiapy.com/Wl3odGVWfD" data-checkout data-plan="essencial" rel="noopener">Quero o acesso essencial</a>
+</article><article class="plan plan--hot" id="plano"><span class="plan__ribbon">★ O mais escolhido</span>
   <div style="max-width:280px;margin:6px auto 0;width:100%"><img class="prodimg" src="assets/thumb/hero.jpg" alt="Tarô por Dentro: atlas e fichas visuais das cartas" width="1100" height="733" loading="lazy"></div>
   <span class="plan__label">Preço de lançamento</span>
   <h3>Tarô por Dentro — acesso completo</h3>
@@ -559,7 +584,7 @@ h1,h2,h3{color:#F3E6C4}
   <ul>
     <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>22 fichas</strong> dos Arcanos Maiores</span></li>
     <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>56 fichas</strong> dos Arcanos Menores</span></li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>6 fichas bônus</strong> visuais</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>6 fichas bônus</strong>: mapa para começar, perguntas, tiragens de uma e três cartas, combinações e prática guiada</span></li>
     <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Material completo em português</span></li>
     <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Arquivo digital de 85 páginas, incluindo capa</span></li>
     <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Acesso após confirmação do pagamento</span></li>
@@ -610,11 +635,13 @@ h1,h2,h3{color:#F3E6C4}
 /* =========================================================================
    Checkout Wiapy — um único link para todos os botões de compra.
    ========================================================================= */
-var CHECKOUT_URL = "https://pay.wiapy.com/vJdVBqqvW0U";
+var CHECKOUT_URL = "https://pay.wiapy.com/vJdVBqqvW0U";        /* completo — R$ 29,90 */
+var CHECKOUT_ESSENCIAL = "https://pay.wiapy.com/Wl3odGVWfD";   /* essencial — R$ 19,90 */
 
 (function () {
+  /* botões sem data-plan="essencial" vão para o acesso completo */
   document.querySelectorAll("[data-checkout]").forEach(function (el) {
-    el.setAttribute("href", CHECKOUT_URL); el.setAttribute("rel", "noopener");
+    el.setAttribute("href", el.dataset.plan === "essencial" ? CHECKOUT_ESSENCIAL : CHECKOUT_URL); el.setAttribute("rel", "noopener");
   });
 
   /* UTMs: o que chega na URL da página é repassado para a Wiapy. */
@@ -633,7 +660,8 @@ var CHECKOUT_URL = "https://pay.wiapy.com/vJdVBqqvW0U";
     var a = ev.target && ev.target.closest ? ev.target.closest("[data-checkout]") : null;
     if (!a) return;
     repassar(a);
-    if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: "Tarô por Dentro — acesso completo", value: 29.90, currency: "BRL" });
+    var ess = a.dataset.plan === "essencial";
+    if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: ess ? "Tarô por Dentro — essencial" : "Tarô por Dentro — acesso completo", value: ess ? 19.90 : 29.90, currency: "BRL" });
   }, true);
 
   /* entrada suave das seções */
