@@ -394,6 +394,25 @@ h1,h2,h3{color:#F3E6C4}
 .launch{margin-top:-6px;font-size:.84rem;line-height:1.5;color:var(--muted);background:rgba(201,162,74,.10);border:1px dashed rgba(201,162,74,.45);border-radius:10px;padding:9px 12px}
 .launch strong{color:var(--gold-light)}
 /* ===== fim do tema místico ===== */
+/* ===== compra no topo, garantia e barra fixa (celular) ===== */
+.buybox{width:100%;max-width:420px;display:flex;flex-direction:column;gap:12px;align-items:stretch;background:linear-gradient(180deg,var(--surface-2),var(--surface));border:1px solid rgba(201,162,74,.45);border-radius:18px;padding:18px 18px 14px;box-shadow:var(--shadow-lg)}
+.buybox__price{display:flex;align-items:baseline;justify-content:center;gap:10px;flex-wrap:wrap}
+.buybox__price b{font-family:var(--serif);font-size:2.3rem;line-height:1;color:#F3E6C4}
+.buybox__price span{font-size:.82rem;color:var(--muted)}
+.guar{display:flex;align-items:center;justify-content:center;gap:7px;font-size:.8rem;color:var(--muted);margin:0;text-align:center}
+.guar svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--gold-light);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.textlink{color:var(--gold-light);font-weight:600;font-size:.92rem;text-decoration:none;border-bottom:1px solid rgba(233,204,126,.4);padding-bottom:2px}
+.stickybuy{position:fixed;left:0;right:0;bottom:0;z-index:50;display:flex;align-items:center;gap:12px;justify-content:space-between;
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(10,6,25,.96);border-top:1px solid rgba(201,162,74,.45);
+  box-shadow:0 -14px 30px -18px rgba(0,0,0,.8);transform:translateY(110%);transition:transform .25s ease}
+.stickybuy.is-on{transform:none}
+.stickybuy__p{display:flex;flex-direction:column;line-height:1.2}
+.stickybuy__p b{font-family:var(--serif);font-size:1.3rem;color:#F3E6C4}
+.stickybuy__p span{font-size:.7rem;color:var(--muted)}
+.stickybuy .btn{padding:14px 18px;font-size:.8rem;flex:none}
+.stickybuy .btn-primary::after{animation:none}
+@media (max-width:899px){body{padding-bottom:76px}}
+@media (min-width:900px){.stickybuy{display:none}}
 .plans--2{max-width:960px}
 @media (min-width:900px){.plans--2{grid-template-columns:1fr 1fr}}
 .plan__warn{font-size:.75rem;color:#F0B27A;background:rgba(238,108,30,.10);border-radius:10px;padding:9px 12px;margin:0}
@@ -404,37 +423,28 @@ li.off{color:#8E86B0;text-decoration:line-through}
 <body>
 <main>
 <!-- 1. FAIXA SUPERIOR -->
-<div class="topbar"><a class="topbar__in" href="#oferta"><svg class="topbar__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5l1.5 4.2 4.2 1.5-4.2 1.5L9 13.9 7.5 9.7 3.3 8.2l4.2-1.5L9 2.5z"/><path d="M17.5 12.5l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/></svg><span>Oferta de lançamento — Tarô por Dentro a partir de <span class="topbar__price">R$ 19,90</span></span></a></div>
+<div class="topbar"><a class="topbar__in" href="#oferta"><svg class="topbar__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2.5l1.5 4.2 4.2 1.5-4.2 1.5L9 13.9 7.5 9.7 3.3 8.2l4.2-1.5L9 2.5z"/><path d="M17.5 12.5l.9 2.5 2.5.9-2.5.9-.9 2.5-.9-2.5-2.5-.9 2.5-.9.9-2.5z"/></svg><span>Tarô por Dentro completo por <span class="topbar__price">R$ 29,90</span> · garantia de 7 dias</span></a></div>
 
 <!-- 2. HERO -->
 <section class="section hero" style="padding-top:clamp(30px,4vw,44px)"><div class="container stack g24" style="align-items:center;text-align:center">
   <div class="brandline"><b>TARÔ POR DENTRO</b><span>Atlas Visual das 78 Cartas</span></div>
   <span class="eyebrow">Atlas Visual do Tarô · 78 fichas ilustradas</span>
-  <h1><span class="hl">Aprender tarô</span> fica mais claro quando você consegue ver cada carta por dentro</h1>
-  <p style="max-width:66ch;color:var(--muted);font-size:1.05rem">Conheça os símbolos, entenda os Arcanos Maiores e Menores e dê os primeiros passos nas leituras com fichas visuais organizadas para estudar, revisar e consultar.</p>
+  <h1>Entenda o que cada carta do tarô quer dizer, <span class="hl">sem decorar significados</span></h1>
+  <p style="max-width:58ch;color:var(--muted);font-size:1.05rem">78 fichas visuais, uma para cada carta, com os símbolos explicados e 6 bônus para fazer suas primeiras tiragens.</p>
+  <div class="buybox" id="comprar">
+    <div class="buybox__price"><b>R$ 29,90</b><span>pagamento único · acesso completo</span></div>
+    <a class="btn btn-primary btn-block" href="https://pay.wiapy.com/vJdVBqqvW0U" data-checkout rel="noopener">Quero acessar o Tarô por Dentro</a>
+    <p class="guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg>Garantia de 7 dias · Pix, cartão ou Google Pay</p>
+  </div>
   <img class="hero__img" src="assets/thumb/hero.jpg" alt="Coleção completa do Tarô por Dentro: atlas ao centro cercado por fichas das cartas e da tiragem de três cartas" width="1100" height="733" fetchpriority="high">
-  <div class="btn-row"><a class="btn btn-primary" href="#amostras">Quero conhecer as fichas</a><a class="btn btn-outline" href="#conteudo">Ver todo o conteúdo</a></div>
+  <a class="textlink" href="#amostras">Ver as fichas por dentro ↓</a>
   <div class="chk-row" style="width:100%;max-width:960px">
     <span class="chk-item"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Material 100% digital</span>
     <span class="chk-item"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Acesso após a confirmação da compra</span>
     <span class="chk-item"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Estude pelo celular, tablet ou computador</span>
-    <span class="chk-item"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Pagamento único</span>
+    <span class="chk-item"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Feito para quem está começando</span>
   </div>
-  <p class="micro" style="max-width:74ch"><span style="color:var(--gold)" aria-hidden="true">✦ </span>Um material para quem quer sair da memorização solta e começar a reconhecer os elementos de cada carta com mais clareza.</p>
 </div></section>
-
-<!-- 3. PRÉVIA DAS FICHAS -->
-<section class="section bg-cream" id="amostras"><div class="container"><div class="head"><span class="eyebrow">Prévia</span><h2>Veja por dentro o material que você vai receber</h2><p>Abra algumas fichas e observe como imagem, símbolos e interpretação aparecem juntos para facilitar o estudo das cartas.</p></div></div>
-<div style="margin-top:26px"><div class="marquee" data-group="previa"><div class="marquee__track">
-  <button type="button" class="slide-card" data-full="assets/01_o_louco.jpg" data-name="O Louco"><span class="fimg" style="background-image:url(assets/thumb/01_o_louco.jpg)" role="img" aria-label="Ficha visual da carta O Louco"></span><span class="slide-cap"><small>Arcano Maior</small>O Louco</span></button>
-  <button type="button" class="slide-card" data-full="assets/02_o_mago.jpg" data-name="O Mago"><span class="fimg" style="background-image:url(assets/thumb/02_o_mago.jpg)" role="img" aria-label="Ficha visual da carta O Mago"></span><span class="slide-cap"><small>Arcano Maior</small>O Mago</span></button>
-  <button type="button" class="slide-card" data-full="assets/03_a_sacerdotisa.jpg" data-name="A Sacerdotisa"><span class="fimg" style="background-image:url(assets/thumb/03_a_sacerdotisa.jpg)" role="img" aria-label="Ficha visual da carta A Sacerdotisa"></span><span class="slide-cap"><small>Arcano Maior</small>A Sacerdotisa</span></button>
-  <button type="button" class="slide-card" data-full="assets/23_as_de_paus.jpg" data-name="Ás de Paus"><span class="fimg" style="background-image:url(assets/thumb/23_as_de_paus.jpg)" role="img" aria-label="Ficha visual da carta Ás de Paus"></span><span class="slide-cap"><small>Paus</small>Ás de Paus</span></button>
-  <button type="button" class="slide-card" data-full="assets/37_as_de_copas.jpg" data-name="Ás de Copas"><span class="fimg" style="background-image:url(assets/thumb/37_as_de_copas.jpg)" role="img" aria-label="Ficha visual da carta Ás de Copas"></span><span class="slide-cap"><small>Copas</small>Ás de Copas</span></button>
-  <button type="button" class="slide-card" data-full="assets/51_as_de_espadas.jpg" data-name="Ás de Espadas"><span class="fimg" style="background-image:url(assets/thumb/51_as_de_espadas.jpg)" role="img" aria-label="Ficha visual da carta Ás de Espadas"></span><span class="slide-cap"><small>Espadas</small>Ás de Espadas</span></button>
-  <button type="button" class="slide-card" data-full="assets/65_as_de_ouros.jpg" data-name="Ás de Ouros"><span class="fimg" style="background-image:url(assets/thumb/65_as_de_ouros.jpg)" role="img" aria-label="Ficha visual da carta Ás de Ouros"></span><span class="slide-cap"><small>Ouros</small>Ás de Ouros</span></button>
-</div></div></div>
-<div class="container center" style="margin-top:26px"><a class="btn btn-primary" href="#oferta">Conhecer a coleção completa</a></div></section>
 
 <!-- 4. CONTEÚDO PRINCIPAL -->
 <section class="section" id="conteudo"><div class="container stack g36"><div class="head"><span class="eyebrow">Conteúdo completo</span><h2>Uma coleção para acompanhar seus estudos, carta por carta</h2><p>As 78 fichas estão organizadas para você conhecer a estrutura do baralho, observar os símbolos e voltar a cada carta sempre que quiser revisar.</p></div>
@@ -447,7 +457,7 @@ li.off{color:#8E86B0;text-decoration:line-through}
 <p class="vol__sum">22 Arcanos Maiores <i>✦</i> 56 Arcanos Menores <i>✦</i> 78 fichas das cartas <i>✦</i> 6 fichas bônus</p></div></section>
 
 <!-- 5. GALERIA VISUAL -->
-<section class="section bg-cream"><div class="container"><div class="head"><span class="eyebrow">Galeria</span><h2>Conheça o atlas visual por dentro</h2><p>Ilustrações, símbolos destacados e explicações curtas para ajudar você a observar o que cada carta mostra antes de partir para a interpretação.</p></div></div>
+<section class="section bg-cream" id="amostras"><div class="container"><div class="head"><span class="eyebrow">Galeria</span><h2>Conheça o atlas visual por dentro</h2><p>Ilustrações, símbolos destacados e explicações curtas para ajudar você a observar o que cada carta mostra antes de partir para a interpretação.</p></div></div>
 <div style="margin-top:26px"><div class="marquee" data-group="galeria"><div class="marquee__track">
   <button type="button" class="slide-card" data-full="assets/capa.jpg" data-name="Capa do Tarô por Dentro"><span class="fimg" style="background-image:url(assets/thumb/capa.jpg)" role="img" aria-label="Capa do Tarô por Dentro"></span><span class="slide-cap"><small>Atlas visual</small>Capa</span></button>
   <button type="button" class="slide-card" data-full="assets/01_o_louco.jpg" data-name="O Louco"><span class="fimg" style="background-image:url(assets/thumb/01_o_louco.jpg)" role="img" aria-label="Ficha visual da carta O Louco"></span><span class="slide-cap"><small>Arcano Maior</small>O Louco</span></button>
@@ -465,7 +475,7 @@ li.off{color:#8E86B0;text-decoration:line-through}
   <button type="button" class="slide-card" data-full="assets/bonus-tres.jpg" data-name="Bônus 4 — Tiragem de três cartas"><span class="fimg" style="background-image:url(assets/thumb/bonus-tres.jpg)" role="img" aria-label="Ficha bônus Tiragem de três cartas"></span><span class="slide-cap"><small>Bônus 4</small>Tiragem de três cartas</span></button>
   <button type="button" class="slide-card" data-full="assets/bonus-combinacoes.jpg" data-name="Bônus 5 — Como ligar duas cartas"><span class="fimg" style="background-image:url(assets/thumb/bonus-combinacoes.jpg)" role="img" aria-label="Ficha bônus Como ligar duas cartas"></span><span class="slide-cap"><small>Bônus 5</small>Como ligar duas cartas</span></button>
   <button type="button" class="slide-card" data-full="assets/bonus-pratica.jpg" data-name="Bônus 6 — Treino de 14 dias"><span class="fimg" style="background-image:url(assets/thumb/bonus-pratica.jpg)" role="img" aria-label="Ficha bônus Treino de 14 dias"></span><span class="slide-cap"><small>Bônus 6</small>Treino de 14 dias</span></button>
-</div></div></div></section>
+</div></div></div><div class="container center" style="margin-top:28px"><a class="btn btn-primary" href="#oferta">Quero o Tarô por Dentro</a></div></section>
 
 <!-- 6. PARA QUEM É -->
 <section class="section"><div class="container stack g28"><div class="head"><span class="eyebrow">Para quem é</span><h2>Para quem é o Tarô por Dentro?</h2><p>Um material visual para começar, revisar e consultar as cartas em diferentes momentos do aprendizado.</p></div>
@@ -474,54 +484,6 @@ li.off{color:#8E86B0;text-decoration:line-through}
   <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="10" height="15" rx="2"/><path d="M8 3.5h8.5a2 2 0 012 2V17"/><path d="M9 10.2l.7 1.6 1.7.2-1.3 1.1.4 1.7L9 13.9l-1.5.9.4-1.7-1.3-1.1 1.7-.2z"/></svg></span><h3>Quem comprou o primeiro baralho</h3><p>Para quem olha as cartas, reconhece algumas imagens, mas ainda não sabe por onde começar a estudá-las.</p></article>
   <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="6" height="11" rx="1.3"/><rect x="9" y="5" width="6" height="13" rx="1.3"/><rect x="16" y="7" width="6" height="11" rx="1.3"/></svg></span><h3>Quem já faz tiragens</h3><p>Para quem quer consultar os símbolos e organizar melhor a interpretação sem depender apenas de palavras-chave decoradas.</p></article>
   <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5-9.5 9"/></svg></span><h3>Quem gosta de estudar visualmente</h3><p>Para quem aprende melhor vendo cenas, detalhes e relações entre as cartas em fichas fáceis de revisitar.</p></article>
-</div></div></section>
-
-<!-- 7. CHAMADA INTERMEDIÁRIA -->
-<section class="section bg-cream" style="padding-block:clamp(36px,5vw,54px)"><div class="container"><div class="band"><div class="stack g14"><span class="eyebrow" style="align-self:flex-start">Condição especial</span><h2 style="font-size:clamp(1.4rem,3vw,1.85rem)">Oferta disponível por tempo limitado</h2><p style="color:var(--muted);font-size:.95rem">Receba o Tarô por Dentro completo, com as 78 fichas do material principal e todos os recursos complementares apresentados nesta página.</p><a class="btn btn-primary" style="align-self:flex-start" href="#oferta"><svg class="btn__ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2.5 3h2.6l2.2 11.2a1.6 1.6 0 001.6 1.3h8.3a1.6 1.6 0 001.6-1.2L20.5 7H6"/></svg>Quero acessar o Tarô por Dentro</a></div><div style="max-width:260px;margin:0 auto;width:100%"><img class="prodimg" src="assets/thumb/hero.jpg" alt="Tarô por Dentro: atlas e fichas visuais das cartas" width="1100" height="733" loading="lazy"></div></div></div></section>
-
-<!-- 8. TUDO ORGANIZADO -->
-<section class="section"><div class="container"><div class="split"><div class="stack g16"><span class="eyebrow" style="align-self:flex-start">Tudo organizado</span><h2>Estude pelo celular, tablet ou computador e volte às cartas quando precisar</h2><p style="color:var(--muted)">Comece pela estrutura do baralho, avance pelos Arcanos Maiores, conheça os quatro naipes e pratique tiragens simples com os recursos complementares.</p>
-<div class="pill-list" style="margin-top:6px">
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Estrutura das 78 cartas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Arcanos Maiores</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Paus</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Copas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Espadas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Ouros</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Símbolos e cenas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Perguntas para tiragens</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Tiragem de uma carta</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Tiragem de três cartas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Combinações de cartas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Prática e revisão</span>
-</div></div>
-<div class="split__media"><button type="button" class="zoomable" data-full="assets/apresentacao.jpg" data-name="Tarô por Dentro no celular, tablet ou computador"><img class="orgshot" src="assets/thumb/apresentacao.jpg" alt="Mulher segurando o atlas Tarô por Dentro, com o material também aberto no tablet" loading="lazy" width="900" height="900"></button></div></div></div></section>
-
-<!-- 9. O QUE VOCÊ RECEBE -->
-<section class="section bg-cream"><div class="container stack g28"><div class="head"><span class="eyebrow">O que você recebe</span><h2>Tudo o que vem no seu acesso</h2><p>Um material para estudar as cartas e também começar a colocá-las em prática.</p></div>
-<div class="pill-list">
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>78 fichas visuais, uma para cada carta</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>22 fichas dos Arcanos Maiores</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>56 fichas dos Arcanos Menores</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Imagens com o nome de cada carta</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Explicações de símbolos e temas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Organização pelos quatro naipes</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>6 fichas bônus para iniciantes</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Orientações para formular perguntas</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Tiragens simples para praticar</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Material digital em português</span>
-  <span class="pill"><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span>Arquivo completo com 85 páginas, incluindo a capa</span>
-</div></div></section>
-
-<!-- 10. BENEFÍCIOS NO DIA A DIA -->
-<section class="section"><div class="container stack g28"><div class="head"><span class="eyebrow">No seu ritmo</span><h2>Um jeito mais visual de estudar e consultar o tarô</h2></div>
-<div class="grid grid-3">
-  <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 15.5l-5-5-9.5 9"/></svg></span><h3>Observe antes de interpretar</h3><p>Veja a cena, os personagens e os detalhes da carta antes de buscar uma resposta pronta.</p></article>
-  <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C9.6 4.8 6.6 4.6 3.5 5.3v13c3.1-.7 6.1-.5 8.5 1.2 2.4-1.7 5.4-1.9 8.5-1.2v-13c-3.1-.7-6.1-.5-8.5 1.2z"/><path d="M12 6.5v13"/></svg></span><h3>Estude com uma sequência clara</h3><p>Passe pela estrutura do baralho e avance pelos arcanos e naipes sem perder a organização.</p></article>
-  <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/><path d="M12.5 13h5M12.5 16h3.5"/></svg></span><h3>Encontre uma carta com facilidade</h3><p>Volte à ficha visual quando quiser revisar símbolos, temas e pontos de observação.</p></article>
-  <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="7" height="12" rx="1.4"/><rect x="14.5" y="6" width="7" height="12" rx="1.4"/><path d="M9.5 10.5h5M9.5 13.5h5"/></svg></span><h3>Relacione cartas em uma tiragem</h3><p>Use as fichas para comparar imagens e perceber como as cartas conversam entre si.</p></article>
-  <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="14" height="10" rx="1.5"/><path d="M6 18h7"/><rect x="15.5" y="9" width="6" height="11" rx="1.4"/></svg></span><h3>Consulte em diferentes dispositivos</h3><p>Abra o material digital no celular, no tablet ou no computador.</p></article>
-  <article class="card"><span class="card__ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z"/><path d="M17 3.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z"/></svg></span><h3>Pratique aos poucos</h3><p>Comece com uma carta, avance para três e registre o que você percebe em cada leitura.</p></article>
 </div></div></section>
 
 <!-- 11. BÔNUS -->
@@ -533,17 +495,7 @@ li.off{color:#8E86B0;text-decoration:line-through}
   <article class="bcard"><button type="button" class="bcard__img" style="background-image:url(assets/thumb/bonus-tres.jpg)" data-full="assets/bonus-tres.jpg" data-name="Bônus 4 — Tiragem de três cartas" aria-label="Ampliar a ficha bônus Tiragem de três cartas"></button><div class="bcard__body"><span class="bcard__n">Bônus 4</span><h3>Tiragem de três cartas</h3><p>Uma estrutura simples para relacionar três posições e ler o conjunto, além dos significados isolados.</p><span class="bcard__tag">VEJA COMO AS CARTAS SE CONECTAM.</span></div></article>
   <article class="bcard"><button type="button" class="bcard__img" style="background-image:url(assets/thumb/bonus-combinacoes.jpg)" data-full="assets/bonus-combinacoes.jpg" data-name="Bônus 5 — Combinações de cartas" aria-label="Ampliar a ficha bônus Combinações de cartas"></button><div class="bcard__body"><span class="bcard__n">Bônus 5</span><h3>Combinações de cartas</h3><p>Um guia para comparar imagens, contrastes e temas quando duas ou mais cartas aparecem juntas.</p><span class="bcard__tag">LEIA O DIÁLOGO ENTRE AS CARTAS.</span></div></article>
   <article class="bcard"><button type="button" class="bcard__img" style="background-image:url(assets/thumb/bonus-pratica.jpg)" data-full="assets/bonus-pratica.jpg" data-name="Bônus 6 — Prática guiada" aria-label="Ampliar a ficha bônus Prática guiada"></button><div class="bcard__body"><span class="bcard__n">Bônus 6</span><h3>Prática guiada</h3><p>Um roteiro de observação e revisão para continuar praticando depois das primeiras tiragens.</p><span class="bcard__tag">PRATIQUE NO SEU RITMO.</span></div></article>
-</div></div></section>
-
-<!-- 12. PASSO A PASSO DO ACESSO -->
-<section class="section"><div class="container stack g28"><div class="head"><span class="eyebrow">Passo a passo</span><h2>Acesse o material em poucos minutos</h2><p>Veja como receber e começar a usar o Tarô por Dentro.</p></div>
-<div class="steps">
-  <div class="step"><span class="step__n">1</span><h3>Faça sua compra</h3><p>Escolha o Tarô por Dentro e finalize o pagamento no checkout da Wiapy.</p></div>
-  <div class="step"><span class="step__n">2</span><h3>Receba as instruções</h3><p>Após a confirmação do pagamento, as instruções de acesso são enviadas pelos dados informados na compra.</p></div>
-  <div class="step"><span class="step__n">3</span><h3>Abra o material</h3><p>Acesse o arquivo digital com as fichas das cartas e os bônus.</p></div>
-  <div class="step"><span class="step__n">4</span><h3>Estude onde quiser</h3><p>Consulte pelo celular, tablet ou computador.</p></div>
-  <div class="step"><span class="step__n">5</span><h3>Volte sempre que precisar</h3><p>Revise cartas, símbolos e tiragens no seu próprio ritmo.</p></div>
-</div></div></section>
+</div><a class="btn btn-primary" style="align-self:center" href="#oferta">Quero as 78 fichas e os 6 bônus</a></div></section>
 
 <!-- 13. DEPOIMENTOS (comentários reais enviados pelo dono do produto) -->
 <section class="section bg-cream" id="depoimentos"><div class="container"><div class="head"><span class="eyebrow">Depoimentos</span><h2>O que dizem os compradores</h2><p>Conheça a experiência de quem escolheu uma forma mais visual de estudar as cartas.</p></div></div><div style="margin-top:26px"><div class="marquee marquee--slow"><div class="marquee__track">
@@ -553,13 +505,31 @@ li.off{color:#8E86B0;text-decoration:line-through}
 </div></div></div></section>
 
 <!-- 14. OFERTA -->
-<section class="section" id="oferta"><div class="container stack g36"><div class="head"><span class="eyebrow">Seu acesso</span><h2>Escolha como quer estudar as 78 cartas</h2><p>O acesso essencial traz as fichas das cartas. O completo inclui também os seis bônus de iniciação.</p></div>
-<div class="plans plans--2"><article class="plan" id="plano-essencial">
+<section class="section" id="oferta"><div class="container stack g36"><div class="head"><span class="eyebrow">Seu acesso</span><h2>Escolha como quer estudar as 78 cartas</h2><p>O acesso completo traz as 78 fichas e os seis bônus para começar a praticar. Os dois têm garantia de 7 dias.</p></div>
+<div class="plans plans--2"><article class="plan plan--hot" id="plano"><span class="plan__ribbon">★ Recomendado para começar</span>
+  <div style="max-width:280px;margin:6px auto 0;width:100%"><img class="prodimg" src="assets/thumb/hero.jpg" alt="Tarô por Dentro: atlas e fichas visuais das cartas" width="1100" height="733" loading="lazy"></div>
+  <span class="plan__label">Acesso completo</span>
+  <h3>Tarô por Dentro — acesso completo</h3>
+  <p class="plan__sub">78 fichas visuais + 6 bônus para começar</p>
+  <div class="price"><b>R$ 29,90</b><span>pagamento único</span></div>
+  <ul>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>22 fichas</strong> dos Arcanos Maiores</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>56 fichas</strong> dos Arcanos Menores</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>6 fichas bônus</strong>: mapa para começar, perguntas, tiragens de uma e três cartas, combinações e prática guiada</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Material completo em português</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Arquivo digital de 85 páginas, incluindo capa</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Acesso após confirmação do pagamento</span></li>
+    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Consulta pelo celular, tablet ou computador</span></li>
+  </ul>
+  <a class="btn btn-primary btn-block" href="https://pay.wiapy.com/vJdVBqqvW0U" data-checkout rel="noopener">Quero acessar o Tarô por Dentro</a>
+  <p class="guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg>Garantia de 7 dias</p>
+  <div class="trust"><span>Pix, cartão ou Google Pay</span><span>·</span><span>Material digital</span><span>·</span><span>Pagamento único</span></div>
+</article><article class="plan" id="plano-essencial">
   <span class="plan__label">Acesso essencial</span>
   <h3>Tarô por Dentro — essencial</h3>
   <p class="plan__sub">As 78 fichas visuais das cartas</p>
   <div class="price"><b>R$ 19,90</b><span>pagamento único</span></div>
-  <p class="plan__warn">Versão essencial: sem os seis bônus de iniciação. Veja ao lado o que vem no acesso completo.</p>
+  <p class="plan__warn">Versão essencial: sem os seis bônus de iniciação. Por R$ 10 a mais, o acesso completo inclui os seis.</p>
   <ul>
     <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>22 fichas</strong> dos Arcanos Maiores</span></li>
     <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>56 fichas</strong> dos Arcanos Menores</span></li>
@@ -574,24 +544,7 @@ li.off{color:#8E86B0;text-decoration:line-through}
     <li class="off"><span class="chk chk--off"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Bônus 6: Prática guiada</span></li>
   </ul>
   <a class="btn btn-outline btn-block" href="https://pay.wiapy.com/Wl3odGVWfD" data-checkout data-plan="essencial" rel="noopener">Quero o acesso essencial</a>
-</article><article class="plan plan--hot" id="plano"><span class="plan__ribbon">★ O mais escolhido</span>
-  <div style="max-width:280px;margin:6px auto 0;width:100%"><img class="prodimg" src="assets/thumb/hero.jpg" alt="Tarô por Dentro: atlas e fichas visuais das cartas" width="1100" height="733" loading="lazy"></div>
-  <span class="plan__label">Preço de lançamento</span>
-  <h3>Tarô por Dentro — acesso completo</h3>
-  <p class="plan__sub">78 fichas visuais + 6 bônus para começar</p>
-  <div class="price"><b>R$ 29,90</b><span>pagamento único</span></div>
-  <p class="launch">Valor especial de lançamento. Depois do lançamento, o acesso passa para <strong>R$ 59,90</strong>.</p>
-  <ul>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>22 fichas</strong> dos Arcanos Maiores</span></li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>56 fichas</strong> dos Arcanos Menores</span></li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span><strong>6 fichas bônus</strong>: mapa para começar, perguntas, tiragens de uma e três cartas, combinações e prática guiada</span></li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Material completo em português</span></li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Arquivo digital de 85 páginas, incluindo capa</span></li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Acesso após confirmação do pagamento</span></li>
-    <li><span class="chk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></span><span>Consulta pelo celular, tablet ou computador</span></li>
-  </ul>
-  <a class="btn btn-primary btn-block" href="https://pay.wiapy.com/vJdVBqqvW0U" data-checkout rel="noopener">Quero acessar o Tarô por Dentro</a>
-  <div class="trust"><span>Compra pela Wiapy</span><span>·</span><span>Material digital</span><span>·</span><span>Pagamento único</span></div>
+  <p class="guar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.2-7 9.5-4-1.3-7-5.1-7-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg>Garantia de 7 dias</p>
 </article></div></div></section>
 
 <!-- 15. GARANTIA -->
@@ -614,7 +567,7 @@ li.off{color:#8E86B0;text-decoration:line-through}
 </div></div></section>
 
 <!-- 17. ÚLTIMA CHAMADA -->
-<section class="section final"><div class="container stack g20" style="align-items:center"><span class="eyebrow" style="background:rgba(255,255,255,.08);color:var(--gold-light);border-color:rgba(233,204,126,.35)">Última chamada</span><h2 style="max-width:24ch">Comece a conhecer as cartas com um atlas visual ao seu lado</h2><p style="max-width:58ch">São 78 fichas das cartas e seis recursos para estudar, revisar e praticar sem pressa.</p><a class="btn btn-primary" href="https://pay.wiapy.com/vJdVBqqvW0U" data-checkout rel="noopener">Quero o Tarô por Dentro por R$ 29,90</a><p class="micro" style="color:#A9B6CC">Produto digital · Acesso após a confirmação do pagamento</p></div></section>
+<section class="section final"><div class="container stack g20" style="align-items:center"><span class="eyebrow" style="background:rgba(255,255,255,.08);color:var(--gold-light);border-color:rgba(233,204,126,.35)">Última chamada</span><h2 style="max-width:24ch">Comece a conhecer as cartas com um atlas visual ao seu lado</h2><p style="max-width:58ch">São 78 fichas das cartas e seis recursos para estudar, revisar e praticar sem pressa.</p><a class="btn btn-primary" href="https://pay.wiapy.com/vJdVBqqvW0U" data-checkout rel="noopener">Quero o Tarô por Dentro por R$ 29,90</a><p class="micro" style="color:#A9B6CC">Garantia de 7 dias · Acesso após a confirmação do pagamento</p></div></section>
 
 <!-- 18. RODAPÉ -->
 <footer class="footer"><div class="container"><div class="footer__grid">
@@ -622,6 +575,12 @@ li.off{color:#8E86B0;text-decoration:line-through}
   <div><h4>Institucional</h4><p>Pagamento processado pela Wiapy.</p><p>Instruções de acesso enviadas após a confirmação da compra.</p><p>Suporte: <a href="mailto:suporteebuks@gmail.com">suporteebuks@gmail.com</a></p></div>
 </div></div><div class="footer__bar">&copy; 2026 Tarô por Dentro. Todos os direitos reservados.</div></footer>
 </main>
+
+<!-- barra de compra fixa (só celular) -->
+<div class="stickybuy" id="stickybuy" aria-hidden="true">
+  <span class="stickybuy__p"><b>R$ 29,90</b><span>Acesso completo · garantia de 7 dias</span></span>
+  <a class="btn btn-primary" href="https://pay.wiapy.com/vJdVBqqvW0U" data-checkout rel="noopener" tabindex="-1">Quero acessar</a>
+</div>
 
 <!-- ampliação das fichas -->
 <dialog class="lb" id="lightbox" aria-label="Ficha ampliada">
@@ -663,6 +622,15 @@ var CHECKOUT_ESSENCIAL = "https://pay.wiapy.com/Wl3odGVWfD";   /* essencial — 
     var ess = a.dataset.plan === "essencial";
     if (typeof fbq === "function") fbq("track", "InitiateCheckout", { content_name: ess ? "Tarô por Dentro — essencial" : "Tarô por Dentro — acesso completo", value: ess ? 19.90 : 29.90, currency: "BRL" });
   }, true);
+
+  /* barra fixa: aparece depois do botão do topo e some na área de planos */
+  var bar = document.getElementById("stickybuy"), topBuy = document.getElementById("comprar"), offer = document.getElementById("oferta");
+  if (bar && topBuy && "IntersectionObserver" in window) {
+    var pastTop = false, inOffer = false;
+    function upd() { var on = pastTop && !inOffer; bar.classList.toggle("is-on", on); bar.setAttribute("aria-hidden", on ? "false" : "true"); bar.querySelector("a").tabIndex = on ? 0 : -1; }
+    new IntersectionObserver(function (e) { pastTop = !e[0].isIntersecting && e[0].boundingClientRect.top < 0; upd(); }).observe(topBuy);
+    if (offer) new IntersectionObserver(function (e) { inOffer = e[0].isIntersecting; upd(); }, { threshold: .05 }).observe(offer);
+  }
 
   /* entrada suave das seções */
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
